@@ -1,71 +1,94 @@
 ---
-/**
- * Quién soy — Presentación personal definitiva.
- * Enfoque en la resolución de problemas, curiosidad interdisciplinaria y facetas humanas.
- */
-import ChapterSection from "@/components/journey/ChapterSection.astro"
-import { buttonVariants } from "@/components/ui/button"
+import ChapterSection from "./ChapterSection.astro"
 import { site } from "@/lib/site"
 ---
 
-<ChapterSection id="about" label="Quién soy" tall={false} class="bg-background/60">
-  <div class="max-w-4xl">
-    <p
-      class="text-muted-foreground text-xs font-semibold tracking-wider uppercase"
-    >
-      Quién soy
-    </p>
-    <h2
-      class="mt-2 max-w-2xl text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl"
-    >
-      Curiosidad, criterio y foco en el problema real.
-    </h2>
-
-    <div
-      class="text-muted-foreground mt-8 flex flex-col gap-5 text-base leading-relaxed text-pretty sm:text-lg"
-    >
-      <p>
-        Diseño y construyo productos digitales donde la ingeniería, la inteligencia artificial
-        y la experiencia de usuario se encuentran. Más que definirme por una tecnología o un framework
-        en particular, me interesa entender la raíz de cada desafío: qué necesita el negocio, qué le duele al
-        usuario y cuál es la forma más clara y elegante de resolverlo.
-      </p>
+<ChapterSection id="about" label="Quién soy" tall={false}>
+  <div class="about-layout">
+    <div>
+      <p class="byline">Quién soy</p>
+      <h2>Curiosidad, criterio y foco en el problema real.</h2>
     </div>
-
-    <div class="mt-8 flex flex-wrap items-center gap-3">
-      <a
-        href={site.instagram}
-        class={buttonVariants({
-          variant: "secondary",
-          size: "default",
-          className: "rounded-full border border-white/10 bg-white/5 hover:bg-white/15",
-        })}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span
-          class="icon-[tabler--brand-instagram] size-4 shrink-0 text-pink-400"
-          aria-hidden="true"
-        ></span>
-        Instagram
-      </a>
-
-      <a
-        href={site.linkedin}
-        class={buttonVariants({
-          variant: "secondary",
-          size: "default",
-          className: "rounded-full border border-white/10 bg-white/5 hover:bg-white/15",
-        })}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span
-          class="icon-[logos--linkedin-icon] size-4 shrink-0"
-          aria-hidden="true"
-        ></span>
-        LinkedIn
-      </a>
+    <div class="story">
+      <p>
+        Soy Gonzalo Aravena. Diseño y construyo productos digitales combinando
+        ingeniería, inteligencia artificial y experiencia de usuario.
+      </p>
+      <p>
+        Antes de elegir una tecnología, quiero entender qué necesita el negocio,
+        qué le cuesta hoy a la persona que usa el producto y cómo hacerle la
+        tarea más simple.
+      </p>
+      <div class="flex flex-wrap gap-6">
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer"
+          >LinkedIn <span
+            class="icon-[tabler--arrow-up-right]"
+            aria-hidden="true"></span></a
+        >
+        <a href={site.instagram} target="_blank" rel="noopener noreferrer"
+          >Instagram <span
+            class="icon-[tabler--arrow-up-right]"
+            aria-hidden="true"></span></a
+        >
+      </div>
     </div>
   </div>
 </ChapterSection>
+
+<style>
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(2rem, 7vw, 8rem);
+    position: relative;
+    isolation: isolate;
+    color: #fff9f1;
+  }
+  .about-layout::before {
+    content: "";
+    position: absolute;
+    inset: -6rem -1.5rem;
+    z-index: -1;
+    background: linear-gradient(transparent, #0a0a0bde 22% 78%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 2% 98%, transparent);
+  }
+  .byline {
+    color: #e8c398;
+    margin-bottom: 1.4rem;
+  }
+  h2 {
+    font-size: clamp(2.4rem, 4.8vw, 4.3rem);
+    letter-spacing: -0.06em;
+    line-height: 1.09;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .story {
+    max-width: 47ch;
+    display: grid;
+    gap: 1.3rem;
+    color: #d2d0cd;
+    line-height: 1.8;
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    color: #edccaa;
+    font-size: 0.95rem;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 760px) {
+    .about-layout {
+      grid-template-columns: 1fr;
+    }
+    :global(#about) {
+      padding-block: 2rem;
+    }
+  }
+</style>

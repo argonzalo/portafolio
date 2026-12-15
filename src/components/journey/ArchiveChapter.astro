@@ -1,37 +1,50 @@
 ---
-/**
- * Tercera línea — Desarrollos y archivo de proyectos.
- * Grilla interactiva de proyectos con dialog de detalle (T-A33).
- */
-import ChapterSection from "@/components/journey/ChapterSection.astro"
-import { ThirdLineGrid } from "@/components/journey/ThirdLineGrid"
+import ChapterSection from "./ChapterSection.astro"
+import { AccordionGallery } from "./AccordionGallery"
 import { getProjectsByTier } from "@/lib/projects"
 
-const archive = getProjectsByTier(3)
+const archive = getProjectsByTier(3).map(({ id, title, oneLiner, images }) => ({
+  id,
+  title,
+  oneLiner,
+  cover: images[0]?.src,
+}))
 ---
 
-<ChapterSection
-  id="archive"
-  label="Tercera línea"
-  tall={false}
-  class="bg-background/70 backdrop-blur-[2px]"
->
-  <div class="max-w-4xl">
-    <p
-      class="text-muted-foreground text-xs font-semibold tracking-wider uppercase"
-    >
-      Tercera línea · Archivo
-    </p>
-    <h2
-      class="mt-2 max-w-2xl text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl"
-    >
-      Desarrollos y exploraciones.
-    </h2>
-    <p class="text-muted-foreground mt-3 max-w-2xl text-base leading-relaxed text-pretty">
-      Soluciones a medida, aplicaciones de gestión interna, herramientas comerciales y prototipos experimentales.
-      Desarrollos con foco en necesidades puntuales, construidos con rigor técnico y foco en el impacto real.
-    </p>
+<ChapterSection id="archive" label="Archivo" tall={false}>
+  <div class="archive-heading">
+    <h2>Otros proyectos</h2>
+    <p>Explorá el archivo</p>
   </div>
-
-  <ThirdLineGrid client:load projects={archive} />
+  <AccordionGallery
+    client:visible={{ rootMargin: "600px" }}
+    projects={archive}
+  />
 </ChapterSection>
+
+<style>
+  :global(#archive) {
+    padding-block: clamp(2rem, 5svh, 4rem);
+  }
+  .archive-heading {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 1px 8px #0a0a0b;
+  }
+  h2 {
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+  }
+  p {
+    color: #b9c5dc;
+    font-size: 0.95rem;
+  }
+</style>

@@ -1,14 +1,17 @@
 ---
-/**
- * Hablemos / Conversemos — Sección de cierre del recorrido.
- * Reutiliza ContactContent para mantener consistencia exacta con el dialog.
- */
-import ChapterSection from "@/components/journey/ChapterSection.astro"
+import ChapterSection from "./ChapterSection.astro"
 import { ContactContent } from "@/components/dialogs/ContactContent"
+import "./gradientText.css"
+import "./closing.css"
 ---
 
-<ChapterSection id="contact" label="Conversemos" tall={false} class="bg-background/70">
-  <div class="max-w-2xl">
-    <ContactContent client:load />
+<ChapterSection id="contact" label="Conversemos" tall={false}>
+  <div class="closing" data-laser>
+    <ContactContent client:load chapter />
+    <a href="#hero" class="back">
+      Volver al inicio <span
+        class="icon-[tabler--arrow-up] size-5"
+        aria-hidden="true"></span>
+    </a>
   </div>
 </ChapterSection>

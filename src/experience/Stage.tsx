@@ -1,6 +1,7 @@
 import { Thread } from "@/experience/thread/Thread"
 import { mountAudio } from "@/experience/audio"
-import { useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
+import { Particles } from "./effects/Particles"
 import { Canvas } from "@react-three/fiber"
 
 import { DebugOverlay, QualityMonitor } from "@/experience/debug"
@@ -19,6 +20,20 @@ import { mountChapterScroll } from "@/experience/scroll"
 import { connectStoreSignals } from "@/guide/signals"
 
 type Frameloop = "always" | "demand" | "never"
+
+const LaserFlow = lazy(() => import("./effects/LaserFlow"))
+
+function JourneyEffects() {
+  const { chapterId, quality } = useExperienceStore()
+  if (quality === "low") return null
+  if (chapterId === "hero") return <Particles />
+  if (chapterId !== "contact") return null
+  return (
+    <Suspense fallback={null}>
+      <LaserFlow />
+    </Suspense>
+  )
+}
 
 type ConnectionLike = {
   addEventListener?: (type: "change", listener: () => void) => void
@@ -112,6 +127,7 @@ export function Stage() {
           >
             <SceneDirector />
             <Thread />
+            <JourneyEffects />
             <QualityMonitor />
             <GpuStatsProbe />
           </Canvas>

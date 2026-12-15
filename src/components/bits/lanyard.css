@@ -1,0 +1,255 @@
+.pass {
+  position: relative;
+  width: clamp(235px, 23vw, 314px);
+  aspect-ratio: 0.708;
+  justify-self: center;
+  container-type: inline-size;
+  perspective: 1400px;
+  isolation: isolate;
+  translate: 0 3%;
+}
+.pass:before {
+  content: "";
+  position: absolute;
+  inset: -60% -85%;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    #586dff55,
+    #405cdf22 52%,
+    transparent
+  );
+}
+.tether {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.pendant,
+.pass-face {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.pendant {
+  transform: rotate(-6deg);
+}
+.clasp {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: -14%;
+  height: 20%;
+  width: 10%;
+  border-radius: 40%;
+  background: linear-gradient(
+    90deg,
+    #343843,
+    #f6f6ff 17%,
+    #999eb0 32%,
+    #292736 62%,
+    #d4e6ff 90%,
+    #414757
+  );
+  box-shadow:
+    inset 0 0 2px white,
+    0 6px 10px #000a;
+  z-index: 2;
+  transform: translateZ(6px);
+}
+.clasp:before,
+.clasp:after {
+  content: "";
+  position: absolute;
+  inset: -6% -23% 68%;
+  border-radius: 3px;
+  background: linear-gradient(
+    #999fb4,
+    #29293a 9%,
+    #757e9c 70%,
+    #eee 85%,
+    #44485e
+  );
+}
+.clasp:after {
+  inset: 35% -10% 18%;
+  border-radius: 40%;
+  background: linear-gradient(
+    100deg,
+    #333646,
+    #efefff,
+    #686e87 48%,
+    #323848,
+    #bbc3df
+  );
+  box-shadow:
+    inset 0 0 2px #111,
+    0 2px 2px #0007;
+}
+.pass-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5cqw;
+  overflow: hidden;
+  border-radius: 8cqw;
+  color: white;
+  transform-style: flat;
+  background: linear-gradient(155deg, #232a46, #12162b 72%, #232957);
+  box-shadow:
+    inset 0 0 0 1px #9babdb66,
+    2px 4px 0 #373e61,
+    0 22px 45px #0007;
+  padding: 8cqw;
+  text-align: left;
+}
+.front {
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+}
+.front:active {
+  cursor: grabbing;
+}
+.pass-face:before {
+  content: "";
+  position: absolute;
+  top: 4%;
+  left: 38%;
+  width: 24%;
+  height: 2.8%;
+  border-radius: 20px;
+  background: #090912;
+  box-shadow:
+    0 1px 2px #d8e0ff,
+    inset 0 2px 3px black;
+}
+.stamp {
+  position: absolute;
+  right: 6%;
+  top: 6%;
+  backface-visibility: hidden;
+  pointer-events: none;
+}
+.portrait {
+  position: relative;
+  display: block;
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 100%;
+
+  margin-bottom: 1.7cqw;
+}
+.portrait img,
+.portrait canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.portrait canvas {
+  opacity: 0;
+  width: 150%;
+  height: 150%;
+  inset: -25%;
+}
+.portrait[data-portrait-ready] canvas {
+  opacity: 1;
+}
+.portrait[data-portrait-ready] img {
+  opacity: 0;
+}
+.profile-info {
+  align-self: stretch;
+  line-height: 1;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+.profile-info strong {
+  font-size: 10cqw;
+  letter-spacing: -0.05em;
+  font-weight: 550;
+}
+.profile-info > span {
+  font: 500 3.7cqw monospace;
+  color: #ccdaff;
+  letter-spacing: -0.025em;
+}
+.pass-foot {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 1.4cqw;
+  border-top: 1px solid #fff4;
+  padding-top: 4cqw;
+  font-size: 4cqw;
+}
+.pass-foot i {
+  height: 8cqw;
+  width: 45%;
+  margin-right: auto;
+  background: repeating-linear-gradient(
+    90deg,
+    #dee1ff 0 1px,
+    transparent 1px 4px,
+    #dee1ff 4px 6px,
+    transparent 6px 8px,
+    #dee1ff 8px 13px,
+    transparent 13px 17px
+  );
+}
+@media (max-width: 767px) {
+  .pass {
+    grid-row: 1;
+    width: min(72vw, 34svh, 302px);
+    aspect-ratio: 1.52;
+    translate: 0 0;
+  }
+  .front {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 0 5cqw;
+    padding: 10cqw 7cqw 4cqw;
+  }
+  .portrait {
+    width: 100%;
+    grid-row: span 2;
+  }
+  .profile-info {
+    display: grid;
+    align-content: center;
+    gap: 2cqw;
+  }
+  .profile-info strong {
+    font-size: 8.5cqw;
+  }
+  .profile-info > span {
+    font-size: 4.3cqw;
+  }
+  .pass-foot {
+    padding-top: 1.2cqw;
+  }
+  .pass-foot i {
+    height: 5cqw;
+  }
+  .stamp {
+    display: none;
+  }
+  .clasp {
+    width: 7%;
+    height: 27%;
+    top: -21%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .front {
+    cursor: default;
+  }
+  .pendant {
+    transform: rotate(-3deg);
+  }
+}

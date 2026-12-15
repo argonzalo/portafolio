@@ -67,8 +67,8 @@ export const journeyChapters: JourneyChapter[] = [
   },
   {
     id: "archive",
-    label: "Tercera línea",
-    indexLabel: "Tercera línea",
+    label: "Archivo",
+    indexLabel: "Archivo",
     group: "cierre",
     kind: "archive",
   },
@@ -93,8 +93,8 @@ export const journeyChapterGroups: {
   label: string
 }[] = [
   { id: "apertura", label: "Apertura" },
-  { id: "primera", label: "Primera línea" },
-  { id: "segunda", label: "Segunda línea" },
+  { id: "primera", label: "Proyectos" },
+  { id: "segunda", label: "Viñeta" },
   { id: "cierre", label: "Cierre y archivo" },
 ]
 
