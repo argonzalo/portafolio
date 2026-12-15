@@ -1,0 +1,27 @@
+/* Adaptación lineal de React Bits · Gradient Text para titulares prerenderizados.
+   Un barrido de ida y vuelta con la interacción, sin un ticker de fondo. */
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    .journey-gradient {
+      background-image: linear-gradient(
+        118deg,
+        #fff 8%,
+        #deeaff 28%,
+        #9ebcff 48%,
+        #c3b8ff 64%,
+        #fff 90%
+      );
+      background-size: 180% 100%;
+      background-clip: text;
+      color: transparent;
+    }
+    @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+      .journey-gradient {
+        transition: background-position 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .journey-gradient:hover {
+        background-position: 100% 50%;
+      }
+    }
+  }
+}

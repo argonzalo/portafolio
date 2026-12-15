@@ -1,0 +1,67 @@
+.flex-stage {
+  background:
+    radial-gradient(ellipse at 50% 70%, #33365c88, transparent), #080910;
+  cursor: grab;
+}
+.flex-stage:active {
+  cursor: grabbing;
+}
+.flex-strip button {
+  position: relative;
+}
+.flex-strip button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    #fff5,
+    transparent
+  );
+  opacity: 0;
+}
+.flex-strip button:hover:after {
+  opacity: 1;
+}
+.flex-counter,
+.flex-digits {
+  display: flex;
+  justify-content: center;
+}
+.flex-counter {
+  gap: 10px;
+  font: 500 14px/18px monospace;
+  margin-top: 6px;
+  color: #e4eeff;
+}
+.flex-counter > span:nth-child(2) {
+  color: #7783a8;
+}
+.flex-digits {
+  overflow: hidden;
+  height: 18px;
+}
+.flex-digits > span {
+  height: 180px;
+  display: grid;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flex-stage img {
+    transform: perspective(850px) translateX(calc(var(--drag, 0) * 55%))
+      rotateY(calc(var(--drag, 0) * -28deg));
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .flex-stage:active img {
+    transition-duration: 0.1s;
+  }
+  .flex-strip button,
+  .flex-digits > span {
+    transition:
+      transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s;
+  }
+  .flex-strip button:hover {
+    transform: none !important;
+  }
+}

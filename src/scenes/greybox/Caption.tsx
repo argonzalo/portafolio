@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore } from "react"
+import { lazy, Suspense, useEffect, useRef, useSyncExternalStore } from "react"
 import { createExperienceStore, experienceStore } from "@/experience/store"
 import { handoff, ramp } from "@/experience/choreography"
 import { nextJourneyChapter } from "@/experience/thread/forms"
@@ -7,6 +7,9 @@ import { openProjectDialog } from "@/lib/projectDialogStore"
 import { ChevronRight } from "lucide-react"
 
 const serverSnapshot = createExperienceStore().getSnapshot()
+const StaticPirp = lazy(async () => ({
+  default: (await import("../pirp/Overlay")).PirpOverlay,
+}))
 
 const SCENE_THEMES: Record<
   string,
@@ -76,7 +79,7 @@ export function GreyboxCaption({
   chapterId: string
   label: string
 }) {
-  const { quality } = useSyncExternalStore(
+  const { quality, chapterId: current } = useSyncExternalStore(
     experienceStore.subscribe,
     experienceStore.getSnapshot,
     () => serverSnapshot
@@ -114,7 +117,15 @@ export function GreyboxCaption({
 
   return (
     <>
-      {quality === "static" ? (
+      {quality === "static" && chapterId === "pirp" ? (
+        <Suspense fallback={null}>
+          <StaticPirp
+            active={current === "pirp"}
+            progress={experienceStore.progress("pirp")}
+            presentation={null}
+          />
+        </Suspense>
+      ) : quality === "static" ? (
         <picture className="absolute inset-0 -z-10">
           <source
             media="(max-width:768px)"
@@ -141,36 +152,41 @@ export function GreyboxCaption({
           visibility: "hidden",
           color: "var(--journey-foreground)",
           padding: "clamp(1.5rem,5vw,4rem)",
-          paddingTop: "7rem",
+          paddingTop: "clamp(5.5rem, 12svh, 7rem)",
           pointerEvents: "none",
         }}
       >
-        <h2 className="text-2xl font-semibold sm:text-4xl">{label}</h2>
+        <div className="flex items-center justify-between gap-2 sm:block">
+          <h2 className="text-xl font-semibold tracking-tight sm:text-4xl">
+            {label}
+          </h2>
 
-        {/* Botón con degradado de escena y mini stack de capturas en desktop */}
-        <div className="mt-4">
-          <button
-            type="button"
-            onClick={() => openProjectDialog(scene.id)}
-            className={`group pointer-events-auto inline-flex items-center gap-3 rounded-full bg-gradient-to-r ${theme.gradient} px-4 py-2 sm:px-5 sm:py-2.5 text-white font-medium text-xs sm:text-sm border ${theme.border} ${theme.glow} backdrop-blur-md transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] cursor-pointer`}
-            aria-label={`Ver proyecto ${label}`}
-          >
-            {/* Mini stack de 2 o 3 capturas en desktop */}
-            <div className="hidden sm:flex items-center -space-x-2">
-              {theme.thumbnails.slice(0, 3).map((thumb, idx) => (
-                <img
-                  key={thumb}
-                  src={thumb}
-                  alt=""
-                  className="size-6 rounded-md object-cover border border-white/35 shadow-sm transition-transform duration-200 group-hover:scale-110"
-                  style={{ zIndex: 3 - idx }}
-                />
-              ))}
-            </div>
+          {/* Botón con degradado de escena y mini stack de capturas en desktop */}
+          <div className="sm:mt-4">
+            <button
+              type="button"
+              onClick={() => openProjectDialog(scene.id)}
+              className={`specular group pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r ${theme.gradient} border px-3 py-2 text-xs font-medium text-white sm:px-5 sm:py-2.5 sm:text-sm ${theme.border} ${theme.glow} cursor-pointer inset-shadow-[0_0_0_40px_#0004] motion-safe:transition-transform motion-safe:hover:scale-[1.03]`}
+              aria-label={`Ver proyecto ${label}`}
+            >
+              {/* Mini stack de 2 o 3 capturas en desktop */}
+              <div className="hidden items-center -space-x-2 sm:flex">
+                {theme.thumbnails.slice(0, 3).map((thumb, idx) => (
+                  <img
+                    key={thumb}
+                    src={thumb}
+                    alt=""
+                    loading="lazy"
+                    className="size-6 rounded-md border border-white/35 object-cover shadow-sm transition-transform duration-200 group-hover:scale-110"
+                    style={{ zIndex: 3 - idx }}
+                  />
+                ))}
+              </div>
 
-            <span className="tracking-tight">Ver proyecto</span>
-            <ChevronRight className="size-4 text-white/80 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </button>
+              <span className="tracking-tight">Ver proyecto</span>
+              <ChevronRight className="size-4 text-white/80 transition-transform duration-200 group-hover:translate-x-0.5" />
+            </button>
+          </div>
         </div>
       </div>
     </>

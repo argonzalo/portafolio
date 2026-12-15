@@ -35,7 +35,6 @@ export const CHAPTER_SEQUENCE = [
   "pirp",
   "naturalis",
   "banner-2",
-  "agnt",
   "archive",
   "about",
   "contact",

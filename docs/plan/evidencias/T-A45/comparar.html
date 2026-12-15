@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gonzalo Aravena · Revisión visual</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:clamp(16px,3vw,56px);max-width:1800px;background:#101117;color:#eef4ff;font:16px/1.45 system-ui,sans-serif}
+h1{font-weight:550;font-size:clamp(28px,3vw,52px);letter-spacing:-.05em;margin:0}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{justify-content:start;margin:1.5rem 0;gap:6px}
+button,select{background:#1c202b;padding:.75rem 1rem;min-height:44px;border:0;color:inherit;font:inherit;border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:#c5d9ff;color:#101117}
+button:hover{box-shadow:inset 0 0 0 1px #aac9ff}
+section{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{margin:0}img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px #ffffff24;border-radius:6px}
+figcaption{font-weight:600;margin-bottom:.6rem;color:#bcc6d7}
+p{max-width:80ch;color:#c7d5ef}a{color:#a6c6ff}
+.mobile{max-width:800px;margin:auto}
+@media(max-width:850px){section:not(.mobile){grid-template-columns:1fr}}
+@media(max-width:560px){section.mobile{grid-template-columns:1fr}nav{flex-wrap:nowrap;overflow:auto}button{white-space:nowrap}}
+</style>
+<header><h1>Recorrido de Gonzalo Aravena</h1>
+<select aria-label="Ancho de pantalla"><option value="1440">Escritorio · 1440 × 900</option><option value="390">Móvil · 390 × 844</option></select></header>
+<nav aria-label="Comparar capítulos"></nav>
+<p id="note" aria-live="polite"></p>
+<section>
+<figure><figcaption>Antes</figcaption><a><img alt="Versión previa"></a></figure>
+<figure><figcaption>Propuesta</figcaption><a><img alt="Versión propuesta"></a></figure>
+</section>
+<p>Abrí cada captura para verla a tamaño completo. Las partículas y los videos pueden variar entre tomas.</p>
+<script>
+const items=[
+["Portada","hero","hero","La presentación reúne nombre y oficio. El retrato gana espacio y el botón conduce al manifiesto."],
+["Índice","hero","indice","La nueva entrada de la cabecera abre un índice con diez destinos. El punto indica dónde estás."],
+["Manifiesto","manifesto","manifesto-0.50","Se conserva el revelado de las tres frases. El contador de la cabecera sitúa la lectura."],
+["Vibo","vibo","vibo-0.50","En móvil el título y el acceso a las capturas comparten una línea para despejar la cancha."],
+["Pirp","pirp","pirp-0.50","La cabecera mantiene el bordó de la escena mientras el agrupamiento ocupa el centro."],
+["Naturalis","naturalis","naturalis-0.50","El velo blanco que protege el relato ya deja visible el nombre y el botón de proyecto."],
+["Banner","banner-2","banner-2-0.50","El acceso a la ficha deja lugar para el editor y los clips."],
+["AGNT","agnt","agnt-0.50","La pizarra sigue siendo la protagonista. El índice permite volver a cualquiera de los mundos."],
+["Archivo","archive","archive","Los cinco proyectos quedan a la vista. Los paneles se expanden al elegirlos y la acción abre el caso."],
+["Quién soy","about","about","La tipografía recupera escala y el hilo se atenúa detrás de la lectura."],
+["Contacto","contact","contact","La dirección abre el correo, se puede copiar y el enlace de regreso cierra el recorrido."],
+["Lista","list","lista","La lista rápida mantiene los doce proyectos, incluidos App Etiquetas y Web Landing."],
+["Ficha","detail","ficha","Las capturas ahora admiten teclado y arrastre. Se ven la posición y los controles de avance."],
+["Decisiones","detail","decisiones","En la propuesta se muestra la parte inferior de la ficha de Vibo, con una decisión desplegada y los resultados."]
+]
+let active=0
+const nav=document.querySelector("nav"),select=document.querySelector("select")
+function render(){
+ const [label,old,current,note]=items[active]
+ document.querySelector("#note").textContent=note
+ document.querySelector("section").classList.toggle("mobile",select.value==="390")
+ for(const [i,b] of Array.from(nav.children).entries())b.setAttribute("aria-pressed",String(i===active))
+ const urls=["antes/"+select.value+"-"+old+".jpg",select.value+"-"+current+".webp"]
+ document.querySelectorAll("img").forEach((img,i)=>{img.src=urls[i];img.parentElement.href=urls[i];img.alt=label+(i?" propuesto":" anterior")})
+}
+items.forEach(([name],i)=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>{active=i;render()};nav.append(b)})
+select.onchange=render
+render()
+</script>
+</html>

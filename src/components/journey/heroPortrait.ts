@@ -156,14 +156,12 @@ function mountPortrait(figure: HTMLElement): () => void {
 
   const resize = () => {
     if (!image.complete || !image.naturalWidth) return
-    const rect = figure.getBoundingClientRect()
-    size = Math.max(1, Math.round(rect.width))
+    size = Math.max(1, figure.offsetWidth)
     dpr = Math.min(window.devicePixelRatio || 1, 2)
-    // La superficie cubre todo el ancho visible, no una caja alrededor de la
-    // foto. Así los fragmentos laterales solo encuentran el borde de pantalla.
-    canvasWidth = document.documentElement.clientWidth
+    // El área de dispersión queda limitada por la credencial.
+    canvasWidth = size * 3
     canvasHeight = size * 3
-    originX = rect.left
+    originX = size
     canvas.width = Math.round(canvasWidth * dpr)
     canvas.height = Math.round(canvasHeight * dpr)
     canvas.style.width = `${canvasWidth}px`
@@ -207,8 +205,7 @@ function mountPortrait(figure: HTMLElement): () => void {
       const distance = Math.hypot((shard.cx - 0.5) * 1.15, shard.cy - 0.47)
       const edge = gsap.utils.clamp(0, 1, (distance - 0.25) / 0.26)
       const fringe = edge * edge * edge
-      const energy =
-        0.024 * fringe + scatter * (0.006 * edge + fringe * 0.25)
+      const energy = 0.024 * fringe + scatter * (0.006 * edge + fringe * 0.25)
       const reach = energy * (0.55 + shard.seed * 0.65)
       let ox = shard.dx * reach * (1 + fringe * 0.6)
       let oy = shard.dy * reach * 0.55
@@ -235,7 +232,8 @@ function mountPortrait(figure: HTMLElement): () => void {
       const lift = falloff
 
       // Respiración continua y sutil de los fragmentos periféricos.
-      const breathe = (0.35 + lift + state.intro * 0.65) * 0.0022 * (0.2 + fringe * 0.8)
+      const breathe =
+        (0.35 + lift + state.intro * 0.65) * 0.0022 * (0.2 + fringe * 0.8)
       ox += Math.sin(t * 1.3 + shard.seed * 12) * breathe
       oy += Math.cos(t * 1.1 + shard.seed * 9) * breathe
 

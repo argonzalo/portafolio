@@ -1,51 +1,92 @@
 ---
 import { ContactDialog } from "@/components/dialogs/ContactDialog"
 import { ProjectsDialog } from "@/components/dialogs/ProjectsDialog"
+import { JourneyIndex } from "@/components/journey/JourneyIndex"
 import { Logo } from "@/components/portfolio/Logo"
 import { getProjects } from "@/lib/projects"
 import { site } from "@/lib/site"
+import GlassSurface from "../bits/GlassSurface"
+import TargetCursor from "../bits/TargetCursor.jsx"
+import "../bits/surfaces.css"
 
 const projects = getProjects()
 const surname = site.name.slice(site.firstName.length).trim()
 ---
 
+<TargetCursor
+  client:idle
+  targetSelector=".pirp-news-buttons button,.archive-panels button,[data-scene-caption] button,.flex-strip button"
+  cursorColor="#c1daff"
+  cursorColorOnTarget="#edfaff"
+  blendMode="normal"
+  hideDefaultCursor={false}
+  matchRadius={false}
+  spinDuration={0}
+  dotSize={0}
+  cornerSize={10}
+  thickness={2}
+  padding={4}
+  showLabel={false}
+  container={null}
+/>
 <header
   class="pointer-events-none sticky top-0 z-40 flex w-full justify-center pt-[env(safe-area-inset-top)] transition-[top] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] data-[compact=true]:top-3"
   data-app-bar-root
 >
   <div
     data-app-bar
-    class="group bg-background/40 pointer-events-auto flex h-16 w-full justify-center border border-transparent shadow-[0_1px_0_0_var(--border)] backdrop-blur-lg transition-[border-radius,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] data-[compact=true]:rounded-full data-[compact=true]:border-border/50 data-[compact=true]:shadow-[0_8px_28px_-12px_rgba(0,0,0,0.16)]"
+    class="group pointer-events-auto h-16 w-full rounded-[32px]"
   >
-    <div
-      data-app-bar-inner
-      class="mx-auto flex h-full w-full max-w-6xl flex-nowrap items-center gap-2 px-4 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:gap-3 sm:px-6 group-data-[compact=true]:px-3 sm:group-data-[compact=true]:px-4"
+    <GlassSurface
+      client:load
+      height={64}
+      borderRadius={32}
+      borderWidth={0.07}
+      brightness={50}
+      opacity={0.93}
+      blur={11}
+      displace={0.5}
+      backgroundOpacity={0.35}
+      saturation={1.6}
+      distortionScale={-180}
+      redOffset={0}
+      greenOffset={10}
+      blueOffset={20}
+      mixBlendMode="screen"
+      className="h-full w-full"
     >
-      <a
-        href="/"
-        class="flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight"
-        aria-label={site.name}
+      <div
+        data-app-bar-inner
+        class="mx-auto flex h-full w-full max-w-6xl flex-nowrap items-center gap-2 px-4 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[compact=true]:px-3 sm:gap-3 sm:px-6 sm:group-data-[compact=true]:px-4"
       >
-        <Logo size={24} backgroundClassName="bg-primary" />
-        <span>
-          {site.firstName}{
-            surname && <span class="max-[399px]:hidden"> {surname}</span>
-          }
-        </span>
-      </a>
+        <a
+          href="/"
+          class="flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight"
+          aria-label={site.name}
+        >
+          <Logo size={24} backgroundClassName="bg-primary" />
+          <span class="max-[373px]:hidden">
+            {site.firstName}{
+              surname && <span class="max-[540px]:hidden"> {surname}</span>
+            }
+          </span>
+        </a>
 
-      <nav
-        aria-label="Principal"
-        class="ml-auto flex min-w-0 items-center gap-1 sm:gap-2"
-      >
-        <ProjectsDialog client:load projects={projects} />
-        <ContactDialog client:load />
-      </nav>
-    </div>
+        <nav
+          aria-label="Principal"
+          class="ml-auto flex min-w-0 items-center gap-1 sm:gap-2"
+        >
+          <JourneyIndex client:load />
+          <ProjectsDialog client:load projects={projects} />
+          <ContactDialog client:load />
+        </nav>
+      </div>
+    </GlassSurface>
   </div>
 </header>
 
 <script>
+  import "../bits/surfaces"
   import { initAppBar } from "@/components/interactive/appBar"
   import { initHashScroll } from "@/lib/hashScroll"
 

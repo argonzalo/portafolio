@@ -56,10 +56,10 @@ export default function PirpScene(props: SceneProps) {
   const signal = useRef<Group>(null)
   const count =
     props.isMobile || props.quality === "low"
-      ? 36
+      ? 12
       : props.quality === "medium"
-        ? 60
-        : 96
+        ? 18
+        : 24
   const targets = props.isMobile ? mobileNodes : nodes
   const dummy = useMemo(() => new Object3D(), [])
   const texture = useScreenTexture("/textures/pirp/headlines.webp")
@@ -117,7 +117,10 @@ export default function PirpScene(props: SceneProps) {
       phone.current.scale.setScalar(props.isMobile ? 3.7 + turn * 0.15 : 2.15)
     }
     if (!stream.current) return
-    reveal(stream.current, envelope(p, 0.12, 0.63, 0.05))
+    reveal(
+      stream.current,
+      envelope(p, 0.12, 0.56, 0.07) * (props.isMobile ? 0.04 : 0.075)
+    )
     const organize = ramp(p, 0.36, 0.53)
     for (let i = 0; i < count; i++) {
       const item = data.headlines[i % 6]

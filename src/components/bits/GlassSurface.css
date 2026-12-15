@@ -1,0 +1,126 @@
+/* Glass Surface de React Bits (MIT + Commons Clause, © David Haz).
+   Los `light-dark()` del original pasan a los tokens del tema, porque el
+   sitio cambia de esquema por clase (.dark) y no por `color-scheme`. */
+.glass-surface {
+  --glass-ink: var(--foreground);
+  --glass-shade: var(--background);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.26s ease-out;
+}
+
+.glass-surface__filter {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: -1;
+}
+
+.glass-surface__content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: inherit;
+  position: relative;
+  z-index: 1;
+}
+
+.glass-surface--svg {
+  background: color-mix(
+    in oklch,
+    var(--glass-shade) calc(var(--glass-frost, 0) * 100%),
+    transparent
+  );
+  backdrop-filter: var(--filter-id, url(#glass-filter))
+    saturate(var(--glass-saturation, 1));
+  box-shadow:
+    0 0 2px 1px color-mix(in oklch, var(--glass-ink), transparent 65%) inset,
+    0 0 10px 4px color-mix(in oklch, var(--glass-ink), transparent 85%) inset,
+    0px 4px 16px rgba(17, 17, 26, 0.05),
+    0px 8px 24px rgba(17, 17, 26, 0.05),
+    0px 16px 56px rgba(17, 17, 26, 0.05),
+    0px 4px 16px rgba(17, 17, 26, 0.05) inset,
+    0px 8px 24px rgba(17, 17, 26, 0.05) inset,
+    0px 16px 56px rgba(17, 17, 26, 0.05) inset;
+}
+
+.glass-surface--fallback {
+  background: color-mix(
+    in oklch,
+    var(--glass-shade) calc(40% + var(--glass-frost, 0) * 50%),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(12px)
+    saturate(calc(var(--glass-saturation, 1) * 1.4)) brightness(1.04);
+  backdrop-filter: blur(12px) saturate(calc(var(--glass-saturation, 1) * 1.4))
+    brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in oklch, var(--glass-ink), transparent 70%),
+    inset 0 -1px 0 0 color-mix(in oklch, var(--glass-ink), transparent 92%),
+    0 0 2px 1px color-mix(in oklch, var(--glass-ink), transparent 72%) inset,
+    0 0 12px 3px color-mix(in oklch, var(--glass-ink), transparent 90%) inset,
+    0px 4px 16px rgba(17, 17, 26, 0.06),
+    0px 8px 24px rgba(17, 17, 26, 0.06),
+    0px 16px 56px rgba(17, 17, 26, 0.06);
+}
+
+.glass-surface__sheen,
+.glass-surface__rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.glass-surface__sheen {
+  background: linear-gradient(
+    135deg,
+    hsl(0 0% 100% / 0.14) 0%,
+    transparent 42%,
+    transparent 64%,
+    hsl(0 0% 100% / 0.05) 100%
+  );
+}
+
+.glass-surface__rim {
+  padding: 3px;
+  background: linear-gradient(
+    150deg,
+    hsl(0 0% 100% / 0.34),
+    hsl(0 0% 100% / 0.03) 45%,
+    hsl(0 0% 100% / 0.02) 60%,
+    hsl(0 0% 100% / 0.18)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .glass-surface--fallback {
+    background: color-mix(in oklch, var(--glass-shade) 88%, transparent);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-surface--svg,
+  .glass-surface--fallback {
+    backdrop-filter: none;
+    background: color-mix(in oklch, var(--glass-shade) 94%, transparent);
+  }
+}

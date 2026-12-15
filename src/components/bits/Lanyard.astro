@@ -1,0 +1,72 @@
+---
+import { site } from "@/lib/site"
+import { Logo } from "@/components/portfolio/Logo"
+import "./lanyard.css"
+---
+
+<div class="pass" data-pass>
+  <svg class="tether" aria-hidden="true" width="100%" height="100%">
+    <defs>
+      <linearGradient
+        id="cord"
+        x2="1"
+        y2="0"
+        gradientUnits="userSpaceOnUse"
+        gradientTransform="scale(31)"
+      >
+        <stop stop-color="#343884"></stop><stop
+          offset=".28"
+          stop-color="#8689fb"></stop><stop offset=".7" stop-color="#6666dd"
+        ></stop><stop offset="1" stop-color="#383c84"></stop>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke-linejoin="round">
+      <path stroke="#262346" stroke-width="34"></path>
+      <path stroke="url(#cord)" stroke-width="31"></path>
+      <path
+        stroke="#141638"
+        stroke-opacity=".34"
+        stroke-width="31"
+        stroke-dasharray="1 1.7"></path>
+      <path
+        stroke="#ffffff"
+        stroke-opacity=".24"
+        stroke-width="1"
+        stroke-dasharray="4 3"></path>
+    </g>
+  </svg>
+  <div class="pendant">
+    <div class="clasp" aria-hidden="true"></div>
+    <div class="pass-face front">
+      <span class="portrait" data-hero-portrait
+        ><img
+          src={site.avatar}
+          alt=""
+          draggable="false"
+          width="974"
+          height="974"
+          fetchpriority="high"
+        /><canvas aria-hidden="true"></canvas></span
+      >
+      <span class="profile-info">
+        <strong>Gonzalo<br />Aravena</strong>
+        <span>Software Dev</span>
+      </span>
+      <span class="pass-foot" aria-hidden="true"><i></i></span>
+    </div>
+    <div class="stamp">
+      <Logo size={30} backgroundClassName="bg-transparent" />
+    </div>
+  </div>
+</div>
+<script>
+  import "../journey/heroPortrait"
+  import { mountPass } from "./pendulum.js"
+  document.addEventListener("astro:page-load", () => {
+    const pass = document.querySelector("[data-pass]")
+    if (pass)
+      document.addEventListener("astro:before-swap", mountPass(pass), {
+        once: true,
+      })
+  })
+</script>

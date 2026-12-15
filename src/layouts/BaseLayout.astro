@@ -31,15 +31,34 @@ const pageTitle = title ? `${title} · ${site.name}` : site.name
     <StageHost />
     <a
       href="#contenido"
-      class="bg-primary text-primary-foreground sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:px-3 focus:py-2"
+      class="sr-only bg-primary text-primary-foreground focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:px-3 focus:py-2"
     >
       Saltar al contenido
     </a>
     <Header />
-    <main id="contenido" class="relative z-0 flex-1">
+    {
+      /* El z-30 de las leyendas debe superar el velo de Naturalis (portal z-25). */
+    }
+    <main id="contenido" class="relative flex-1">
       <slot />
     </main>
     <Footer />
     <Analytics />
   </body>
 </html>
+
+<style is:global>
+  /* Al abrir un enlace largo el refresco de ScrollTrigger puede interrumpir
+     el desplazamiento animado inicial antes de que se vea el destino. */
+  html:has([data-chapter]:target) {
+    scroll-behavior: auto;
+  }
+  [data-chapter]:target {
+    scroll-margin-top: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+</style>
