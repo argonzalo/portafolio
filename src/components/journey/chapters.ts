@@ -59,13 +59,6 @@ export const journeyChapters: JourneyChapter[] = [
     kind: "scene",
   },
   {
-    id: "agnt",
-    label: "AGNT",
-    indexLabel: "AGNT",
-    group: "segunda",
-    kind: "vignette",
-  },
-  {
     id: "archive",
     label: "Archivo",
     indexLabel: "Archivo",

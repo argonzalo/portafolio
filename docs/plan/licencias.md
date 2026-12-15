@@ -20,7 +20,7 @@ Registro obligatorio antes de mergear assets de terceros o de cliente a `public/
 | `public/videos/banner/*.mp4`, `public/textures/banner/*` | Ocho clips provistos por Gonzalo de `C:\Users\arave\Videos\mini clips\seleccionados`; fotogramas derivados; capturas propias `banner-2/{1,3,5,6}.webp` indicadas expresamente por el humano | Uso de clips y capturas en esta escena indicado por el humano en T-A25; no se presume licencia externa ni autoría de los clips. Recorte UV/cover, sin modificar los originales | — | 2026-10-23 |
 | `assets-src/pirp/dataset-ficticio.json` | Dataset sintético de asuntos públicos/diplomacia sin nombres propios | Contenido ficticio original portafolio | — | 2026-10-22 |
 | Adaptaciones de Line Sidebar, Accordion Gallery, Carousel y Gradient Text | [React Bits](https://github.com/DavidHDev/react-bits) | [MIT + Commons Clause](./React-Bits-LICENSE.md) | © 2026 David Haz | 2026-12-15 |
-| Magnet, Spotlight Card, Target Cursor, física de Lanyard, shader de Laser Flow y adaptaciones de Glass Surface, Particles y Flex Carousel. Efectos CSS inspirados en Reflective Card, Glow Cursor y Specular Button | [React Bits](https://github.com/DavidHDev/react-bits) | [MIT + Commons Clause](./React-Bits-LICENSE.md) | © 2026 David Haz | 2026-12-15 |
+| Magnet, Spotlight Card, Target Cursor, física de Lanyard, shader de Laser Flow y port de Glass Surface (barra de navegación), adaptaciones de Particles y Flex Carousel. Efectos CSS inspirados en Reflective Card, Glow Cursor y Specular Button | [React Bits](https://github.com/DavidHDev/react-bits) | [MIT + Commons Clause](./React-Bits-LICENSE.md) | © 2026 David Haz | 2026-12-15 |
 
 ## Notas
 

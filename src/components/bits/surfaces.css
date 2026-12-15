@@ -1,30 +1,21 @@
+/* La barra usa GlassSurface (React Bits). Aquí solo el tamaño, el tinte
+   legible sobre las escenas y un desenfoque suave detrás del texto. */
 [data-app-bar-root] [data-app-bar] {
   position: relative;
-  isolation: isolate;
   max-width: min(1170px, calc(100% - 24px));
-  border-radius: 40px;
-  border: 1px solid color-mix(in srgb, var(--foreground) 21%, transparent);
-  box-shadow:
-    inset 0 1px 0 #fff4,
-    inset 0 -1px 3px #dddfff22,
-    0 8px 32px #03041026;
-  background:
-    radial-gradient(
-      ellipse 160px 90px at var(--mx, 20%) -16%,
-      #eef5ff2e,
-      transparent
-    ),
-    linear-gradient(165deg, #b9d4ff15, #fff1 32%, #7777970a 54%, #fff1),
-    color-mix(in srgb, var(--background) 74%, transparent);
-  backdrop-filter: blur(17px) saturate(160%);
+}
+[data-app-bar] .glass-surface {
+  --glass-shade: color-mix(in srgb, var(--background) 82%, #3a4a78);
+}
+[data-app-bar] .glass-surface--svg {
+  backdrop-filter: var(--filter-id) blur(6px)
+    saturate(var(--glass-saturation, 1));
+}
+[data-app-bar] .glass-surface__content {
+  padding: 0;
 }
 [data-app-bar-root]:not([data-compact="true"]) {
   top: 12px;
-}
-@supports (backdrop-filter: url("#nav-lens")) {
-  [data-app-bar-root] [data-app-bar] {
-    backdrop-filter: url("#nav-lens") blur(11px) saturate(160%);
-  }
 }
 [data-app-bar]:after,
 .specular:before {
@@ -47,7 +38,9 @@
   );
 }
 [data-app-bar]:after {
-  opacity: 0.48;
+  inset: 0;
+  z-index: 2;
+  opacity: 0.4;
 }
 .specular {
   position: relative;

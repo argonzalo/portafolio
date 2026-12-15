@@ -1,6 +1,7 @@
 import type { Project } from "@/lib/projects"
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react"
 import { useRef, useState } from "react"
+import { AgntPreview } from "./AgntPreview"
 import "./flexCarousel.css"
 
 // Contador de Flex Carousel de React Bits, separado del anuncio accesible.
@@ -24,12 +25,21 @@ function Digits({ value }: { value: number }) {
   )
 }
 
+type Slide = Project["images"][number] & { live?: boolean }
+
 // Flex Carousel · la perspectiva responde al arrastre sin deformar las capturas en reposo.
 function CaptureCarousel({ project }: { project: Project }) {
   const [index, setIndex] = useState(0)
   const drag = useRef<{ id: number; x: number; y: number } | null>(null)
   const rail = useRef<HTMLDivElement>(null)
-  const { images } = project
+  // AGNT abre con el resumen interactivo de su viñeta antes de las capturas.
+  const images: Slide[] =
+    project.id === "agnt"
+      ? [
+          { src: "agnt:interactivo", alt: "Vista interactiva", live: true },
+          ...project.images,
+        ]
+      : project.images
   const image = images[index]
   if (!image)
     return (
@@ -100,13 +110,17 @@ function CaptureCarousel({ project }: { project: Project }) {
             goTo(index + Math.sign(dx))
         }}
       >
-        <img
-          key={image.src}
-          src={image.src}
-          alt={image.alt || project.title}
-          draggable={false}
-          className="h-full w-full object-contain motion-safe:animate-in motion-safe:duration-200 motion-safe:fade-in"
-        />
+        {image.live ? (
+          <AgntPreview />
+        ) : (
+          <img
+            key={image.src}
+            src={image.src}
+            alt={image.alt || project.title}
+            draggable={false}
+            className="h-full w-full object-contain motion-safe:animate-in motion-safe:duration-200 motion-safe:fade-in"
+          />
+        )}
       </div>
       {image.caption && (
         <p className="mt-2 text-sm text-white/80">{image.caption}</p>
@@ -144,12 +158,16 @@ function CaptureCarousel({ project }: { project: Project }) {
                   aria-label={"Ver captura " + (i + 1)}
                   className="h-12 w-16 shrink-0 cursor-pointer overflow-hidden rounded-md opacity-55 hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-[#91baff]"
                 >
-                  <img
-                    src={img.src}
-                    alt=""
-                    className="h-full w-full object-cover"
-                    loading="lazy"
-                  />
+                  {img.live ? (
+                    <span className="agnt-thumb" />
+                  ) : (
+                    <img
+                      src={img.src}
+                      alt=""
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  )}
                 </button>
               ))}
             </div>
